@@ -4,6 +4,8 @@ All notable changes to just-whisper are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-22
+
 ### Changed
 
 - `just format-docs` and `just check-docs` run Oxfmt 0.83 in place of Prettier 3; `.oxfmtrc.json` replaces `.prettierrc` and `.prettierignore`.
@@ -67,7 +69,8 @@ All notable changes to just-whisper are documented here. The format follows [Kee
 - Optional Core ML encoder build (`just coreml`), kept by later builds while the encoder is in `models/`.
 - README, GUIDE with setup, recording methods, tuning, scenarios, FAQ and cheat sheet; MIT license.
 
-[Unreleased]: https://github.com/ailequal/just-whisper/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/ailequal/just-whisper/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/ailequal/just-whisper/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/ailequal/just-whisper/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ailequal/just-whisper/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ailequal/just-whisper/compare/v1.0.0...v1.1.0
