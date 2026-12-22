@@ -4,6 +4,11 @@ All notable changes to just-whisper are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- `just format-docs` and `just check-docs` run Oxfmt 0.83 in place of Prettier 3; `.oxfmtrc.json` replaces `.prettierrc` and `.prettierignore`.
+- macOS 27 added to the tested versions (smoke test passed on 27.3).
+
 ## [1.2.1] - 2026-11-25
 
 ### Changed

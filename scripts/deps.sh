@@ -67,7 +67,7 @@ if on_apple_silicon; then
 else
   warn macos "$macos on $(uname -m): this project targets Apple Silicon, the build would lack Metal"; status=1
 fi
-version_at_least "$macos" 26.0 || warn macos "this project was tested only on macOS 26; older versions are untested"
+version_at_least "$macos" 26.0 || warn macos "this project was tested only on macOS 26 and 27; older versions are untested"
 if under_rosetta; then
   die "  this terminal runs under Rosetta (x86_64): open a native arm64 terminal (\`arch\` must print arm64), Homebrew would install Intel binaries"
 fi
@@ -120,9 +120,9 @@ node_wanted="$(cat .nvmrc)"
 if command -v node >/dev/null 2>&1; then
   node_major="$(node -v | sed -E 's/^v([0-9]+).*/\1/')"
   if [ "$node_major" -ge "$node_wanted" ]; then
-    ok node "$(node -v) (optional: Prettier for \`just format-docs\`)"
+    ok node "$(node -v) (optional: Oxfmt for \`just format-docs\`)"
   else
-    warn node "$(node -v) is older than the $node_wanted LTS line in .nvmrc; it still works for Prettier, \`nvm install\` here updates it"
+    warn node "$(node -v) is older than the $node_wanted LTS line in .nvmrc; it still works for Oxfmt,\`nvm install\` here updates it"
   fi
 else
   warn node "not found (optional, only \`just format-docs\` and \`just check-docs\`): nvm install (reads .nvmrc), or brew install node"

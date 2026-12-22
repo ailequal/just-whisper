@@ -1,0 +1,5 @@
+{
+  "proseWrap": "preserve",
+  "printWidth": 80,
+  "ignorePatterns": ["vendor/"]
+}

@@ -198,15 +198,15 @@ lint:
     for f in scripts/*.sh scripts/lib/*.sh; do /bin/bash -n "$f" || exit 1; done
     @echo "lint ok"
 
-[doc('Format the Markdown files with Prettier')]
+[doc('Format the Markdown files with Oxfmt')]
 [group('quality')]
 format-docs:
-    npx --yes prettier@3 --write "README.md" "GUIDE.md" "CLAUDE.md" "CHANGELOG.md" "config/lang/README.md"
+    npx --yes oxfmt@0.83 "README.md" "GUIDE.md" "CLAUDE.md" "CHANGELOG.md" "config/lang/README.md"
 
-[doc('Fail if the Markdown files are not Prettier-formatted')]
+[doc('Fail if the Markdown files are not Oxfmt-formatted')]
 [group('quality')]
 check-docs:
-    npx --yes prettier@3 --check "README.md" "GUIDE.md" "CLAUDE.md" "CHANGELOG.md" "config/lang/README.md"
+    npx --yes oxfmt@0.83 --check "README.md" "GUIDE.md" "CLAUDE.md" "CHANGELOG.md" "config/lang/README.md"
 
 [confirm('Remove every file in transcripts/ (recordings are kept)?')]
 [doc('Remove generated transcripts; recordings stay')]

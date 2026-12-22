@@ -2,7 +2,7 @@
 
 This guide sets up a fully local transcription pipeline on a Mac with Apple Silicon. The repository is a wrapper around [whisper.cpp](https://github.com/ggml-org/whisper.cpp): it builds a pinned release, downloads OpenAI's `large-v3-turbo` model, converts any audio or video file (or records from the microphone), transcribes it, and writes plain text, subtitles, JSON with timestamps and a Markdown export. What you do with the text afterwards is yours: notes, meeting minutes, subtitles, an LLM prompt.
 
-It was written and tested on a MacBook Pro M4 Pro with 24 GB of RAM running macOS 26, with the default `zsh` shell, mostly on recordings in Italian. The default language is English; any other language Whisper supports is one setting, `WHISPER_LANG`. Older macOS versions are untested. The target is macOS on Apple Silicon only: recording, playback and the smoke test use macOS frameworks and tools, and the build relies on Metal. Every command below was run on that machine with whisper.cpp at the release tag `v1.9.6` (commit `96ec4d98`). The commands are wrapped in the `justfile` of this repository, which launches one bash script per command from `scripts/`; each step shows the `just` recipe and what the script runs, so you can do it by hand. Settings are environment variables with defaults in `scripts/lib/common.sh`; the README lists them in a table.
+It was written and tested on a MacBook Pro M4 Pro with 24 GB of RAM running macOS 26 and 27, with the default `zsh` shell, mostly on recordings in Italian. The default language is English; any other language Whisper supports is one setting, `WHISPER_LANG`. Older macOS versions are untested. The target is macOS on Apple Silicon only: recording, playback and the smoke test use macOS frameworks and tools, and the build relies on Metal. Every command below was run on that machine with whisper.cpp at the release tag `v1.9.6` (commit `96ec4d98`). The commands are wrapped in the `justfile` of this repository, which launches one bash script per command from `scripts/`; each step shows the `just` recipe and what the script runs, so you can do it by hand. Settings are environment variables with defaults in `scripts/lib/common.sh`; the README lists them in a table.
 
 In a hurry: the README quick start is the short version. This guide explains what each step does, why, and what to do when something is off.
 
@@ -85,7 +85,7 @@ The Core ML path (encoder on the Neural Engine) is an optional speed-up for the 
 | `cmake`                  | builds whisper.cpp                                        | `brew install cmake` (also done by `just deps`)                |
 | `ffmpeg`                 | converts and plays audio                                  | `brew install ffmpeg` (also done by `just deps`)               |
 | `sdl2`                   | optional, only for live `whisper-stream`                  | `brew install sdl2` (also done by `just deps`)                 |
-| Node.js 26 LTS           | optional, only for Prettier in `just format-docs`         | `nvm install` (reads `.nvmrc`) or `brew install node`          |
+| Node.js 26 LTS           | optional, only for Oxfmt in `just format-docs`            | `nvm install` (reads `.nvmrc`) or `brew install node`          |
 | `shellcheck`             | optional, only for `just lint` on the scripts             | `brew install shellcheck` (also done by `just deps`)           |
 | Xcode.app                | optional, only for the Core ML conversion                 | App Store, then `sudo xcode-select -s /Applications/Xcode.app` |
 
@@ -607,7 +607,7 @@ just recheck name                            # [?] segments read again by large-
 uv run python -I scripts/transcript-stats.py transcripts/name.json --target-wpm 130 --pause 1.5 --low-confidence 0.5
 
 # housekeeping
-just format-docs                             # Prettier on the Markdown files
+just format-docs                             # Oxfmt on the Markdown files
 just check-docs                              # fail when a Markdown file is not formatted
 just clean                                   # remove the transcripts (asks first); recordings are kept
 

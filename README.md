@@ -14,7 +14,7 @@ The wrapper handles the steps whisper.cpp leaves to you:
 
 What you do with the transcript afterwards (notes, meeting minutes, subtitles, an LLM prompt) is outside this tool.
 
-Version 1.2.1 ([CHANGELOG.md](CHANGELOG.md)). Developed, measured and tested on a MacBook Pro M4 Pro with 24 GB of RAM running macOS 26. [GUIDE.md](GUIDE.md) explains every step, the settings, the common problems and their fixes.
+Version 1.2.1 ([CHANGELOG.md](CHANGELOG.md)). Developed, measured and tested on a MacBook Pro M4 Pro with 24 GB of RAM running macOS 26 and 27. [GUIDE.md](GUIDE.md) explains every step, the settings, the common problems and their fixes.
 
 > **AI usage disclosure**: This codebase was written with LLM-based tools. It is reviewed and tested, but bugs and odd patterns are possible. Review before relying on it in production.
 
@@ -62,7 +62,7 @@ Every recipe with logic calls a script of the same name in `scripts/` (`just tes
 
 Required:
 
-- **A Mac with Apple Silicon** (M1 or later) on macOS 26. Tested only on a MacBook Pro M4 Pro, 24 GB, macOS 26.7; older macOS versions are untested and `just deps` says so.
+- **A Mac with Apple Silicon** (M1 or later) on macOS 26 or 27. Tested only on a MacBook Pro M4 Pro, 24 GB, macOS 26.7 and 27.3; older macOS versions are untested and `just deps` says so.
 - **Disk and memory.** About 2.3 GB for the model plus the whisper.cpp build, and 2.9 GB more for the optional `large-v3` used by `just recheck`. About 2 GB of RAM while transcribing.
 - **Internet during setup only**, for Homebrew, the whisper.cpp submodule and the 1.5 GiB model. Recording, transcription and export are offline.
 - **A native arm64 terminal** with `zsh` or `bash`, not one running under Rosetta. GUIDE.md, section 3, covers the shell, the PATH and Rosetta.
@@ -79,7 +79,7 @@ Optional:
 - **The `large-v3` model** (2.9 GiB): only for `just recheck`. Download it once with `WHISPER_MODEL=large-v3 just models`.
 - **A macOS voice for the language**: only for `just test`, which synthesizes its sentence with a system voice of `WHISPER_LANG`. When none is installed, the test says where to add one (System Settings, Accessibility, Spoken Content).
 - **sdl2**: builds `whisper-stream` for `just live`. `brew install sdl2` (also done by `just deps`).
-- **Node.js** 26 (the current LTS line, `.nvmrc`): only for `just format-docs` and `just check-docs` (Prettier via `npx`). `just deps` reports the version and does not install it; 24 still works.
+- **Node.js** 26 (the current LTS line, `.nvmrc`): only for `just format-docs` and `just check-docs` (Oxfmt via `npx`). `just deps` reports the version and does not install it; 24 still works.
 - **shellcheck**: only for `just lint`. `brew install shellcheck` (also done by `just deps`).
 - **Xcode.app** from the App Store: only for `just coreml`, the Core ML encoder on the Neural Engine.
 
@@ -123,7 +123,7 @@ just recheck name       # low-confidence segments read again by the full large-v
 just coreml             # optional: Core ML encoder on the Neural Engine (needs Xcode.app)
 just test               # smoke test: a synthesized sentence through convert, transcribe, stats and export, in a temporary directory
 just lint               # shellcheck on scripts/, plus a parse with the macOS /bin/bash 3.2
-just format-docs        # Prettier on the Markdown files; check-docs verifies
+just format-docs        # Oxfmt on the Markdown files; check-docs verifies
 just clean              # remove transcripts (recordings are kept, asks first)
 ```
 
@@ -179,7 +179,8 @@ WHISPER_REF=master just upgrade   # follow master on purpose
 - `scripts/recheck.sh`: the second reading of low-confidence segments with `large-v3`.
 - `CLAUDE.md`: conventions for Claude Code when it works in this repository.
 - `pyproject.toml`, `.python-version`, `uv.lock`: the uv project. Python 3.15, no dependencies. `uv sync` creates `.venv/`, git-ignored.
-- `.nvmrc`: Node.js 26, for the Prettier recipes only.
+- `.nvmrc`: Node.js 26, for the Oxfmt recipes only.
+- `.oxfmtrc.json`: the Oxfmt settings for the Markdown files.
 - `recordings/`: WAV files at 16 kHz mono, git-ignored. `recordings/originals/` holds the full-quality takes of `just record` and `just live` as FLAC, and the source files copied by `just convert`.
 - `transcripts/`: `.txt`, `.srt`, `.json` (full, with token probabilities), `.log`, `.md`, `.timestamps.txt` and, after `just recheck`, `.recheck.md` per recording, plus `INDEX.md`, git-ignored. The log starts with the whisper.cpp version, model, prompt and flags that produced the transcript.
 - `CHANGELOG.md`: what changed in each version, Keep a Changelog format.
